@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Internet Search Technologies Mini Courses",
-    "description": "A student demo course list page about Internet search technologies, including search foundations, structured data and retrieval-augmented generation.",
+    "description": "A student demo course list page about Internet search technologies.",
     "url": "https://lerasambur.github.io/schema-course-project/course.html",
     "itemListElement": [
       {
@@ -35,7 +35,7 @@
         "item": {
           "@type": "Course",
           "name": "Search Foundations",
-          "description": "An introductory mini course about web crawling, indexing and document representation.",
+          "description": "Learn crawling, indexing and document representation.",
           "url": "https://lerasambur.github.io/schema-course-project/course.html#basics",
           "provider": {
             "@type": "Organization",
@@ -45,7 +45,6 @@
           "educationalLevel": "University introductory level",
           "inLanguage": "en",
           "courseCode": "IMT-101",
-          "timeRequired": "PT2H",
           "teaches": [
             "How search engines discover web pages",
             "How crawling and sitemaps support discovery",
@@ -64,23 +63,7 @@
               "@type": "Thing",
               "name": "Information retrieval"
             }
-          ],
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "name": "Search Foundations — Spring 2026 Demo",
-            "courseMode": "online",
-            "courseWorkload": "PT2H",
-            "startDate": "2026-04-25",
-            "endDate": "2026-05-31",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://lerasambur.github.io/schema-course-project/course.html#basics"
-            },
-            "instructor": {
-              "@type": "Organization",
-              "name": "Schema Course Project"
-            }
-          }
+          ]
         }
       },
       {
@@ -90,7 +73,7 @@
         "item": {
           "@type": "Course",
           "name": "Structured Data and Rich Results",
-          "description": "A mini course about Schema.org, JSON-LD, rich result eligibility and structured data validation.",
+          "description": "Learn Schema.org, JSON-LD and rich result validation.",
           "url": "https://lerasambur.github.io/schema-course-project/course.html#schema",
           "provider": {
             "@type": "Organization",
@@ -100,7 +83,6 @@
           "educationalLevel": "University introductory level",
           "inLanguage": "en",
           "courseCode": "IMT-102",
-          "timeRequired": "PT2H",
           "teaches": [
             "How Schema.org describes objects on web pages",
             "How JSON-LD structured data is implemented",
@@ -119,23 +101,7 @@
               "@type": "Thing",
               "name": "Rich results"
             }
-          ],
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "name": "Structured Data and Rich Results — Spring 2026 Demo",
-            "courseMode": "online",
-            "courseWorkload": "PT2H",
-            "startDate": "2026-04-25",
-            "endDate": "2026-05-31",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://lerasambur.github.io/schema-course-project/course.html#schema"
-            },
-            "instructor": {
-              "@type": "Organization",
-              "name": "Schema Course Project"
-            }
-          }
+          ]
         }
       },
       {
@@ -145,7 +111,7 @@
         "item": {
           "@type": "Course",
           "name": "Modern Search and Retrieval-Augmented Generation",
-          "description": "A mini course about semantic search, embeddings and retrieval-augmented generation.",
+          "description": "Learn semantic search, embeddings and RAG.",
           "url": "https://lerasambur.github.io/schema-course-project/course.html#ai",
           "provider": {
             "@type": "Organization",
@@ -155,7 +121,6 @@
           "educationalLevel": "University introductory level",
           "inLanguage": "en",
           "courseCode": "IMT-103",
-          "timeRequired": "PT2H",
           "teaches": [
             "How semantic search goes beyond keyword matching",
             "How embeddings support similarity search",
@@ -174,23 +139,7 @@
               "@type": "Thing",
               "name": "Retrieval-Augmented Generation"
             }
-          ],
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "name": "Modern Search and RAG — Spring 2026 Demo",
-            "courseMode": "online",
-            "courseWorkload": "PT2H",
-            "startDate": "2026-04-25",
-            "endDate": "2026-05-31",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://lerasambur.github.io/schema-course-project/course.html#ai"
-            },
-            "instructor": {
-              "@type": "Organization",
-              "name": "Schema Course Project"
-            }
-          }
+          ]
         }
       }
     ]
@@ -620,82 +569,80 @@
       transition: width .1s linear;
     }
 
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    header {
+      height: auto;
+      min-height: 64px;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-count {
+      display: none;
+    }
+
+    .answer {
+      padding-left: 1.6rem;
+    }
+
+    .course-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      background: var(--border);
+    }
+
+    .course-summary article {
+      background: var(--card);
+      padding: 1.2rem;
+    }
+
+    .course-summary strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .course-summary span {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .course-summary small {
+      display: block;
+      margin-top: 0.6rem;
+      color: var(--ink2);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
     @media (max-width: 768px) {
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        display: none;
-      }
-
-      header {
-        height: auto;
-        min-height: 64px;
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.9rem;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-
-      .hero-count {
-        display: none;
-      }
-
-      .answer {
-        padding-left: 1.6rem;
-      }
-
       .course-summary {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1px;
-        margin-bottom: 2rem;
-        border: 1px solid var(--border);
-        background: var(--border);
-      }
-
-      .course-summary article {
-        background: var(--card);
-        padding: 1.2rem;
-      }
-
-      .course-summary strong {
-        display: block;
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 0.5rem;
-      }
-
-      .course-summary span {
-        display: block;
-        font-family: var(--serif);
-        font-size: 1.05rem;
-        color: var(--ink);
-        line-height: 1.2;
-      }
-
-      .course-summary small {
-        display: block;
-        margin-top: 0.6rem;
-        color: var(--ink2);
-        font-size: 0.82rem;
-        line-height: 1.5;
-      }
-
-      @media (max-width: 768px) {
-        .course-summary {
-          grid-template-columns: 1fr;
-        }
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -881,8 +828,8 @@
   </div>
 
   <footer>
-    <span class="footer-note">© 2026 Internet Search Technologies Mini Course &nbsp;·&nbsp; Student demo page</span>
-    <span class="footer-schema">Schema.org/Course · JSON-LD</span>
+    <span class="footer-note">© 2026 Internet Search Technologies Mini Courses &nbsp;·&nbsp; Student demo page</span>
+    <span class="footer-schema">Schema.org/ItemList + Course · JSON-LD</span>
   </footer>
 
   <script>
