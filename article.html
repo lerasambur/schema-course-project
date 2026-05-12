@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Search Engines Understand Web Pages — TechArticle Schema Demo</title>
+  <meta name="description" content="A student demo technical article about how search engines crawl, parse, understand and rank web pages, created to demonstrate Schema.org TechArticle structured data." />
+  <meta name="author" content="Schema Course Project" />
+
+  <link rel="canonical" href="https://lerasambur.github.io/schema-course-project/article.html" />
+
+  <meta property="og:title" content="How Search Engines Understand Web Pages" />
+  <meta property="og:description" content="A student demo technical article created to demonstrate Schema.org TechArticle structured data." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lerasambur.github.io/schema-course-project/article.html" />
+  <meta property="og:site_name" content="Schema Course Project" />
+  <meta property="og:image" content="https://lerasambur.github.io/schema-course-project/images/search-engines-article.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://lerasambur.github.io/schema-course-project/article.html"
+    },
+    "headline": "How Search Engines Understand Web Pages",
+    "alternativeHeadline": "Crawling, parsing, semantic understanding and structured data in modern web search",
+    "description": "A student demo technical article about how search engines crawl, parse, understand and rank web pages.",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://lerasambur.github.io/schema-course-project/images/search-engines-article.png",
+      "width": 1200,
+      "height": 630
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Schema Course Project",
+      "url": "https://lerasambur.github.io/schema-course-project/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Schema Course Project",
+      "url": "https://lerasambur.github.io/schema-course-project/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lerasambur.github.io/schema-course-project/images/search-engines-article.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    "datePublished": "2026-04-25",
+    "dateModified": "2026-04-25",
+    "articleSection": "Search Technology",
+    "keywords": [
+      "search engines",
+      "web crawling",
+      "indexing",
+      "structured data",
+      "schema.org",
+      "PageRank",
+      "semantic search",
+      "JSON-LD"
+    ],
+    "inLanguage": "en",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Web crawling"
+      },
+      {
+        "@type": "Thing",
+        "name": "Search engine indexing"
+      },
+      {
+        "@type": "Thing",
+        "name": "Semantic search"
+      },
+      {
+        "@type": "Thing",
+        "name": "Structured data"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg:       #080c10;
+      --bg2:      #0d1318;
+      --bg3:      #111820;
+      --surface:  #141c26;
+      --border:   #1e2d3d;
+      --border2:  #243344;
+      --text:     #c8d8e8;
+      --text2:    #6a8aaa;
+      --text3:    #3a5570;
+      --head:     #eef4ff;
+      --accent:   #00d4ff;
+      --accent2:  #ff6b35;
+      --accent3:  #39e88a;
+      --yellow:   #f5c842;
+      --mono:     'IBM Plex Mono', monospace;
+      --serif:    'Lora', Georgia, serif;
+      --display:  'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    ::selection { background: rgba(0,212,255,.25); color: var(--head); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── SCANLINE EFFECT ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.07) 2px,
+        rgba(0,0,0,.07) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── SCROLL PROGRESS ── */
+    #prog {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      z-index: 1000;
+      width: 0;
+      transition: width .1s linear;
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 56px;
+      background: rgba(8,12,16,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-logo::before {
+      content: '>';
+      color: var(--accent3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 clamp(1.5rem, 8vw, 8rem) clamp(3rem, 6vw, 5rem);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Grid background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.35;
+    }
+
+    /* Radial glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 30%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,212,255,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3em 0.8em;
+      border: 1px solid currentColor;
+    }
+
+    .chip-type  { color: var(--accent);  border-color: rgba(0,212,255,.4); }
+    .chip-date  { color: var(--text2);   border-color: var(--border2); }
+    .chip-words { color: var(--text3);   border-color: var(--border); }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 6.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--head);
+      max-width: 16ch;
+    }
+
+    h1 .word-accent {
+      color: var(--accent);
+      display: inline-block;
+    }
+    h1 .word-green { color: var(--accent3); }
+
+    .hero-byline {
+      position: relative;
+      z-index: 2;
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--bg);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .byline-text { font-family: var(--mono); font-size: 0.75rem; color: var(--text2); }
+    .byline-text strong { color: var(--text); font-weight: 500; display: block; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      right: clamp(1.5rem, 5vw, 4rem);
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text3);
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .scroll-hint::before {
+      content: '';
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--text3));
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .sidebar { display: none; }
+    }
+
+    /* ── ARTICLE BODY ── */
+    article { min-width: 0; }
+
+    .lead {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--text);
+      font-weight: 400;
+      border-left: 3px solid var(--accent);
+      padding-left: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--head);
+      letter-spacing: -0.02em;
+      margin: 3.5rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    h2 .sec-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,212,255,.3);
+      padding: 0.25em 0.6em;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--head);
+      margin: 2rem 0 0.75rem;
+    }
+
+    p { margin-bottom: 1.25rem; }
+
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--head); font-weight: 600; font-style: normal; }
+
+    em { color: var(--accent3); font-style: italic; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,212,255,.3);
+      transition: border-color .2s, color .2s;
+    }
+    a:hover { color: var(--head); border-color: var(--head); }
+
+    /* ── CALLOUT BOXES ── */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-left: 3px solid var(--accent2);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .callout.green  { border-left-color: var(--accent3); }
+    .callout.yellow { border-left-color: var(--yellow); }
+
+    .callout-label {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+    .callout.green  .callout-label { color: var(--accent3); }
+    .callout.yellow .callout-label { color: var(--yellow); }
+
+    /* ── CODE BLOCKS ── */
+    .code-block {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-lang {
+      position: absolute;
+      top: 0.5rem; right: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    pre, code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .kw  { color: var(--accent); }
+    .str { color: var(--accent3); }
+    .cm  { color: var(--text3); font-style: italic; }
+    .num { color: var(--yellow); }
+    .key { color: var(--accent2); }
+
+    code:not(pre code) {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      padding: 0.1em 0.4em;
+      font-size: 0.83em;
+      color: var(--accent);
+    }
+
+    /* ── DATA TABLE ── */
+    .data-table-wrap { overflow-x: auto; margin: 2rem 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead tr {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border2);
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text2);
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-weight: 500;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,.015); }
+
+    td:first-child { font-family: var(--mono); font-size: 0.82rem; color: var(--accent2); }
+
+    /* ── PIPELINE DIAGRAM ── */
+    .pipeline {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 2rem 0;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .pipe-step {
+      flex: 1;
+      min-width: 120px;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .pipe-step + .pipe-step {
+      border-left: none;
+    }
+
+    .pipe-step::after {
+      content: '→';
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.1rem;
+      z-index: 2;
+      background: var(--bg);
+      padding: 0 2px;
+    }
+    .pipe-step:last-child::after { display: none; }
+
+    .pipe-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pipe-name {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .pipe-desc {
+      font-size: 0.75rem;
+      color: var(--text2);
+      line-height: 1.4;
+    }
+
+    /* ── PULL QUOTE ── */
+    blockquote {
+      margin: 3rem 0;
+      padding: 0;
+      position: relative;
+    }
+
+    blockquote::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: -0.5rem;
+      font-family: var(--serif);
+      font-size: 6rem;
+      line-height: 1;
+      color: rgba(0,212,255,.12);
+      pointer-events: none;
+    }
+
+    blockquote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.55;
+      color: var(--head);
+      padding-left: 2rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 72px;
+    }
+
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-title {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list { list-style: none; }
+
+    .toc-list li { border-bottom: 1px solid var(--border); }
+    .toc-list li:last-child { border-bottom: none; }
+
+    .toc-list a {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text2);
+      text-decoration: none;
+      border: none;
+      padding: 0.55rem 0;
+      transition: color .2s, padding-left .2s;
+      line-height: 1.3;
+    }
+
+    .toc-list a:hover { color: var(--accent); padding-left: 0.4rem; }
+
+    .toc-list .toc-num {
+      display: inline-block;
+      color: var(--text3);
+      margin-right: 0.4rem;
+      font-size: 0.62rem;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .kw-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      padding: 0.25em 0.6em;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      color: var(--text2);
+      cursor: default;
+      transition: all .2s;
+    }
+    .kw-tag:hover { color: var(--accent); border-color: rgba(0,212,255,.4); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0.75rem 0.5rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-top: 0.3rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-brand {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text3);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: var(--text2);
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .schema-badge {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 0.4em 0.9em;
+      border: 1px solid rgba(57,232,138,.35);
+      color: var(--accent3);
+      display: inline-block;
+    }
+
+    .article-hero-image {
+      position: relative;
+      z-index: 2;
+      margin-top: 2.5rem;
+      width: min(760px, 100%);
+      border: 1px solid var(--border2);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 212, 255, 0.08);
+    }
+
+    .article-hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.9;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-meta   { animation: fadeUp .6s ease both; }
+    h1           { animation: fadeUp .7s .1s ease both; }
+    .hero-byline { animation: fadeUp .6s .25s ease both; }
+  </style>
+</head>
+<body>
+  <div id="prog"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">project_home</a>
+    <div class="nav-links">
+      <a href="index.html">Project Home</a>
+      <a href="#crawling">Crawling</a>
+      <a href="#parsing">Parsing</a>
+      <a href="#semantic">Semantics</a>
+      <a href="#structured">Schema</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="meta-chip chip-type">TechArticle</span>
+      <span class="meta-chip chip-date">Published · 25 Apr 2026</span>
+      <span class="meta-chip chip-words">Student demo article</span>
+    </div>
+
+    <h1>How <span class="word-accent">Search Engines</span><br><span class="word-green">Understand</span><br>Web Pages</h1>
+
+
+
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- MAIN -->
+  <div class="wrapper">
+    <article>
+
+      <p class="lead">
+        Behind every search query lies an extraordinary pipeline: billions of pages discovered, fetched, parsed, and ranked in fractions of a second. This article unpacks how modern search engines move from raw HTML to a rich semantic understanding of web content.
+      </p>
+
+      <figure class="article-hero-image">
+        <img
+          src="images/search-engines-article.png"
+          alt="Abstract illustration of search engines understanding web pages"
+        />
+      </figure>
+
+      <!-- SECTION 1 -->
+      <div class="divider" id="crawling">01 — Discovery</div>
+
+      <h2><span class="sec-num">01</span> Crawling: Finding Pages at Scale</h2>
+
+      <p>
+        The search engine pipeline begins before any understanding takes place — with <strong>discovery</strong>. Automated programs called <em>crawlers</em> (or spiders) systematically browse the web by following hyperlinks from known pages to new ones. Google's crawler, <strong>Googlebot</strong>, is in fact a fleet of distributed bots running across Google's data centres, continuously fetching pages at enormous scale.
+      </p>
+
+      <p>
+        A crawler maintains a <strong>frontier queue</strong> — a prioritised list of URLs to visit. Priority is influenced by factors such as PageRank (estimated importance), freshness signals (how recently a page changed), crawl budget (how many requests a site can handle), and directives from <code>robots.txt</code>.
+      </p>
+
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-icon">🗂️</div>
+          <div class="pipe-name">Seed URLs</div>
+          <div class="pipe-desc">Known start points &amp; sitemaps</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-icon">📡</div>
+          <div class="pipe-name">Fetch</div>
+          <div class="pipe-desc">HTTP GET · render JS</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-icon">🔗</div>
+          <div class="pipe-name">Extract links</div>
+          <div class="pipe-desc">Add new URLs to frontier</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-icon">⚙️</div>
+          <div class="pipe-name">Process</div>
+          <div class="pipe-desc">Parse · deduplicate</div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-icon">🗄️</div>
+          <div class="pipe-name">Index</div>
+          <div class="pipe-desc">Store in inverted index</div>
+        </div>
+      </div>
+
+      <div class="callout yellow">
+        <div class="callout-label">⚡ Key insight</div>
+        Modern crawlers render JavaScript (via headless Chrome) to capture dynamically generated content. Pages that rely entirely on client-side rendering may still be crawled, but with a delay — Google processes JS-rendered pages in a second wave, sometimes hours or days after initial discovery.
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="divider" id="parsing">02 — Parsing</div>
+
+      <h2><span class="sec-num">02</span> HTML Parsing &amp; DOM Construction</h2>
+
+      <p>
+        Once a page is fetched, the engine parses the raw HTML into a structured <strong>Document Object Model (DOM)</strong> — a tree of nodes representing every element, attribute, and text fragment. This parsing is tolerant by design: real-world HTML is messy, and browsers (and crawlers) must handle malformed markup gracefully.
+      </p>
+
+      <p>
+        From the DOM, the engine extracts a rich set of signals: the document <code>&lt;title&gt;</code>, meta description, heading hierarchy (<code>h1</code>–<code>h6</code>), body text, anchor text of outbound links, image <code>alt</code> attributes, and any embedded structured data (more on that below).
+      </p>
+
+      <h3>Canonicalisation</h3>
+      <p>
+        The same content often exists at multiple URLs (HTTP vs HTTPS, www vs non-www, trailing slash variants, URL parameters). The engine resolves these to a single <strong>canonical URL</strong> — the authoritative version — using hints from <code>rel="canonical"</code> tags, <code>301</code> redirects, and heuristic signals. Duplicate content is consolidated under one canonical to avoid splitting ranking signals.
+      </p>
+
+      <blockquote>
+        <p>The web does not consist of clean, well-formed documents — it is a vast, chaotic archive of human expression. A great parser must be a great diplomat.</p>
+      </blockquote>
+
+      <!-- SECTION 3 -->
+      <div class="divider" id="semantic">03 — Semantics</div>
+
+      <h2><span class="sec-num">03</span> Understanding Meaning: From Keywords to Semantics</h2>
+
+      <p>
+        Early search engines were essentially <em>keyword-matching machines</em>: count term frequencies, weight by document length, rank by a formula like TF-IDF. This approach worked at small scale but broke down quickly — the same concept can be expressed in dozens of ways, and the same word can mean entirely different things.
+      </p>
+
+      <p>
+        The shift to <strong>semantic search</strong> began with large-scale language models. Google's <strong>BERT</strong> (2019) and its successors are transformer-based models pre-trained on massive text corpora; they generate contextual embeddings — dense vector representations of words and passages — that capture nuanced meaning rather than surface tokens. A query like <em>"python not the snake"</em> is understood in context, not just matched against the word "python".
+      </p>
+
+      <div class="callout green">
+        <div class="callout-label">🧠 How BERT helps</div>
+        BERT processes words in relation to all other words in a sentence simultaneously (bidirectional attention), capturing context that earlier left-to-right models missed. Applied to search, it dramatically improved understanding of prepositions, negations, and long-tail natural language queries.
+      </div>
+
+      <h3>Entity Recognition</h3>
+      <p>
+        Beyond lexical analysis, modern engines perform <strong>Named Entity Recognition (NER)</strong> — identifying real-world entities mentioned in text: people, organisations, places, events and products. These entities can be linked to knowledge graph systems, helping a search engine distinguish whether a word refers to a company, a person, a place, or another entity.
+      </p>
+
+      <!-- SECTION 4 -->
+      <div class="divider" id="structured">04 — Structured Data</div>
+
+      <h2><span class="sec-num">04</span> Structured Data: Explicit Signals to Engines</h2>
+
+      <p>
+        Natural language understanding is powerful but probabilistic — the engine <em>infers</em> meaning. <strong>Structured data</strong> removes ambiguity by letting publishers explicitly declare what their content is about, using a shared vocabulary: <a href="https://schema.org" target="_blank" rel="noopener">Schema.org</a>.
+      </p>
+
+      <p>
+        Schema.org defines hundreds of types — <code>Article</code>, <code>Recipe</code>, <code>Event</code>, <code>Product</code>, <code>FAQPage</code>, <code>Person</code>, <code>Organization</code> — each with typed properties. Publishers annotate their pages with this vocabulary, and search engines read those annotations directly rather than inferring them from prose.
+      </p>
+
+      <div class="code-block">
+        <span class="code-lang">JSON-LD</span>
+        <pre><code><span class="kw">&lt;script</span> <span class="key">type</span>=<span class="str">"application/ld+json"</span><span class="kw">&gt;</span>
+{
+  <span class="str">"@context"</span>: <span class="str">"https://schema.org"</span>,
+  <span class="str">"@type"</span>: <span class="str">"Article"</span>,
+  <span class="str">"headline"</span>: <span class="str">"How Search Engines Understand Web Pages"</span>,
+  <span class="str">"author"</span>: {
+    <span class="str">"@type"</span>: <span class="str">"Person"</span>,
+    <span class="str">"name"</span>: <span class="str">"Lera Sambure"</span>
+  },
+  <span class="str">"datePublished"</span>: <span class="str">"2026-03-15"</span>,
+  <span class="str">"publisher"</span>: {
+    <span class="str">"@type"</span>: <span class="str">"Organization"</span>,
+    <span class="str">"name"</span>: <span class="str">"Search Technologies Research"</span>
+  }
+}
+<span class="kw">&lt;/script&gt;</span></code></pre>
+      </div>
+
+      <p>
+        Google supports three encoding formats — <strong>JSON-LD</strong> (recommended), <strong>Microdata</strong>, and <strong>RDFa</strong>. JSON-LD is preferred because the markup lives in a <code>&lt;script&gt;</code> block, cleanly separated from presentation HTML, making it easy to maintain and update.
+      </p>
+
+      <h3>Rich Results in Practice</h3>
+      <p>
+        When structured data is valid and eligible, Google may promote the page to a <strong>Rich Result</strong> — an enhanced SERP listing. The table below shows commonly used types and their visual presentation in search results:
+      </p>
+
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Schema Type</th>
+              <th>Rich Result Feature</th>
+              <th>Key Properties</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recipe</td>
+              <td>Star rating, cook time, calories carousel</td>
+              <td>name, image, recipeYield, cookTime, aggregateRating</td>
+            </tr>
+            <tr>
+              <td>FAQPage</td>
+              <td>FAQ rich results are limited by Google mainly to authoritative government or health websites</td>
+              <td>mainEntity → Question + acceptedAnswer</td>
+            </tr>
+            <tr>
+              <td>Event</td>
+              <td>Date, location, ticket link in listing</td>
+              <td>name, startDate, location, offers</td>
+            </tr>
+            <tr>
+              <td>Product</td>
+              <td>Price, availability, star rating badge</td>
+              <td>name, offers, aggregateRating, brand</td>
+            </tr>
+            <tr>
+              <td>HowTo</td>
+              <td>Numbered step cards in SERPs</td>
+              <td>name, step → HowToStep</td>
+            </tr>
+            <tr>
+              <td>VideoObject</td>
+              <td>Video thumbnail + duration</td>
+              <td>name, uploadDate, thumbnailUrl, duration</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">🔧 Validation tools</div>
+        Always validate before deploying: use the <strong>Rich Results Test</strong> (search.google.com/test/rich-results) to check eligibility and spot errors, and the <strong>Schema Markup Validator</strong> (validator.schema.org) for general correctness. Google Search Console's Enhancements reports monitor production status.
+      </div>
+
+      <!-- SECTION 5 -->
+      <div class="divider">05 — Ranking</div>
+
+      <h2><span class="sec-num">05</span> From Understanding to Ranking</h2>
+
+      <p>
+        Understanding a page is only half the work. At query time, the engine must retrieve the most <em>relevant</em> pages from an index of hundreds of billions, rank them by quality, and return results in milliseconds. This involves multiple stages of retrieval and re-ranking.
+      </p>
+
+      <p>
+        <strong>First-stage retrieval</strong> uses the inverted index to quickly find pages containing query terms. <strong>Second-stage ranking</strong> applies hundreds of signals — including link graph analysis (PageRank), content quality scores, user engagement signals (click-through rate, dwell time), Core Web Vitals, and mobile-friendliness — to produce a final ordered list.
+      </p>
+
+      <p>
+        <strong>Neural re-rankers</strong> such as Google's <strong>MUM</strong> (Multitask Unified Model) operate at the top of this stack, applying large multimodal models to re-order candidates for complex queries, incorporating text, images, and even video understanding in a single pass.
+      </p>
+
+      <blockquote>
+        <p>The goal of a search engine is not to find pages that contain your query words — it is to find pages that answer your underlying information need.</p>
+      </blockquote>
+
+      <h3>The Role of Structured Data in Search Visibility</h3>
+      <p>
+        Structured data should not be treated as a guaranteed ranking boost. Its main role is to help search engines understand the content and entities described on a page. When eligible, structured data may also allow a page to appear with enhanced visual features in search results. However, Google does not guarantee that valid structured data will always produce a rich result.
+      </p>
+
+      <div class="divider">Conclusion</div>
+      <h2><span class="sec-num">—</span> Putting It Together</h2>
+
+      <p>
+        Modern search engines understand web pages through a layered pipeline: <strong>crawling</strong> discovers and fetches content; <strong>parsing</strong> constructs a structural model; <strong>NLP and entity recognition</strong> extract meaning; <strong>structured data</strong> adds explicit semantic declarations; and <strong>ranking algorithms</strong> weigh everything against a user's intent to serve the best possible result.
+      </p>
+
+      <p>
+        As a publisher, the most actionable levers you control are: well-structured, meaningful HTML; fast-loading pages that meet Core Web Vitals thresholds; high-quality, original content; strong inbound link profiles; and comprehensive, valid Schema.org annotations. Each layer reinforces the others — and together they determine how search engines see your pages.
+      </p>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Contents</div>
+        <ul class="toc-list">
+          <li><a href="#crawling"><span class="toc-num">01</span>Crawling</a></li>
+          <li><a href="#parsing"><span class="toc-num">02</span>HTML Parsing</a></li>
+          <li><a href="#semantic"><span class="toc-num">03</span>Semantic Understanding</a></li>
+          <li><a href="#structured"><span class="toc-num">04</span>Structured Data</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Article Stats</div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-val">Demo</div>
+            <div class="stat-label">Article</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">5</div>
+            <div class="stat-label">Sections</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">12</div>
+            <div class="stat-label">Min read</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">2026</div>
+            <div class="stat-label">Published</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Keywords</div>
+        <div class="keyword-list">
+          <span class="kw-tag">Crawling</span>
+          <span class="kw-tag">Indexing</span>
+          <span class="kw-tag">NLP</span>
+          <span class="kw-tag">BERT</span>
+          <span class="kw-tag">PageRank</span>
+          <span class="kw-tag">Schema.org</span>
+          <span class="kw-tag">Rich Results</span>
+          <span class="kw-tag">JSON-LD</span>
+          <span class="kw-tag">Semantics</span>
+          <span class="kw-tag">MUM</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Schema.org Type</div>
+        <span class="schema-badge">TechArticle</span>
+        <p style="font-family:var(--mono);font-size:0.65rem;color:var(--text3);margin-top:0.75rem;line-height:1.5;">
+          JSON-LD only<br>
+          Validate: Rich Results Test
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Schema Course Project</strong>
+        Student demo technical article
+        
+      </div>
+      <span class="schema-badge">Schema.org / TechArticle</span>
+    </div>
+  </footer>
+
+  <script>
+    // Progress bar
+    const prog = document.getElementById('prog');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      prog.style.width = Math.min(pct, 100) + '%';
+    });
+  </script>
+</body>
+</html>

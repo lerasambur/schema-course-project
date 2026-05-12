@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schema Course Project | Structured Data Demo</title>
+  <meta name="description" content="A student project demonstrating Schema.org structured data for Recipe, Event, Product, Course and TechArticle pages.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">Schema Course Project</a>
+    <div class="nav-links">
+      <a href="recipe.html">Recipe</a>
+      <a href="event.html">Event</a>
+      <a href="product.html">Product</a>
+      <a href="course.html">Course</a>
+      <a href="article.html">Article</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Internet Search Technologies</div>
+      <h1>Schema.org Structured Data Demo</h1>
+      <p class="lead">This website contains five human-readable pages with JSON-LD structured data. The goal is to test how search engines understand different object types and whether rich results can appear in Google Search.</p>
+      
+    </div>
+    <div class="hero-card">
+      <h2>Pages included</h2>
+      <ul class="meta-list">
+        <li><a href="recipe.html">Latvian Honey Pancakes Recipe</a> — Recipe</li>
+        <li><a href="event.html">Riga AI Search Workshop 2026</a> — Event</li>
+        <li><a href="product.html">Digital Study Planner Template</a> — Product</li>
+        <li><a href="course.html">Internet Search Technologies Mini Courses</a> — ItemList + Course</li>
+        <li><a href="article.html">How Search Engines Understand Web Pages</a> — TechArticle</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Project overview</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">Goal</span>
+        <h3>Structured data</h3>
+        <p>Each page includes JSON-LD markup using a different Schema.org type.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Validation</span>
+        <h3>Rich Results Test</h3>
+        <p>Pages are prepared for validation with the Google Rich Results Test.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Indexing</span>
+        <h3>Google Search</h3>
+        <p>The pages can be submitted to Google Search Console after publication.</p>
+      </article>
+    </div>
+
+    <h2>Schema.org types used</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th>Schema.org type</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>recipe.html</td><td>Recipe</td><td>Demonstrates recipe rich result data.</td></tr>
+        <tr><td>event.html</td><td>Event</td><td>Demonstrates date, location, organizer and offer data.</td></tr>
+        <tr><td>product.html</td><td>Product</td><td>Demonstrates product, offer, price, availability and additional product data.</td></tr>
+        <tr><td>course.html</td><td>ItemList + Course</td><td>Demonstrates a course list with three mini courses.</td></tr>
+        <tr><td>article.html</td><td>TechArticle</td><td>Demonstrates technical article metadata, author, publisher and image data.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    
+  </div>
+</footer>
+</body>
+</html>

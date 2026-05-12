@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://lerasambur.github.io/schema-course-project/event.html" />
+  <meta property="og:title" content="Riga AI Search Workshop 2026" />
+  <meta property="og:description" content="A student demo event page about an AI and information retrieval workshop in Riga." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lerasambur.github.io/schema-course-project/event.html" />
+  <meta property="og:site_name" content="Schema Course Project" />
+  <meta property="og:image" content="https://lerasambur.github.io/schema-course-project/images/riga-ai-search-workshop.png" />
+  <title>Riga AI Search Workshop 2026</title>
+  <meta name="description" content="A student demo event page for Riga AI Search Workshop 2026, created to demonstrate Schema.org Event structured data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════════
+       Schema.org JSON-LD — Event
+  ═══════════════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://lerasambur.github.io/schema-course-project/event.html"
+    },
+    "url": "https://lerasambur.github.io/schema-course-project/event.html",
+    "name": "Riga AI Search Workshop 2026",
+    "description": "A student demo event page for an AI and information retrieval workshop in Riga. The page demonstrates Schema.org Event structured data, including event date, location, performers, offers and organizer information.",
+    "image": [
+      "https://lerasambur.github.io/schema-course-project/images/riga-ai-search-workshop.png"
+    ],
+    "startDate": "2026-06-14T09:00:00+03:00",
+    "endDate": "2026-06-15T18:00:00+03:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Riga Congress Centre",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "5 Krišjāņa Valdemāra iela",
+        "addressLocality": "Riga",
+        "addressRegion": "Riga",
+        "postalCode": "LV-1010",
+        "addressCountry": "LV"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 56.9547,
+        "longitude": 24.1107
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Schema Course Project",
+      "url": "https://lerasambur.github.io/schema-course-project/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Early Bird Demo Ticket",
+        "price": "149",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-01-15T09:00:00+03:00",
+        "validThrough": "2026-04-01T23:59:00+03:00",
+        "url": "https://lerasambur.github.io/schema-course-project/event.html#tickets"
+      },
+      {
+        "@type": "Offer",
+        "name": "Standard Demo Ticket",
+        "price": "249",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-04-02T00:00:00+03:00",
+        "validThrough": "2026-06-13T23:59:00+03:00",
+        "url": "https://lerasambur.github.io/schema-course-project/event.html#tickets"
+      },
+      {
+        "@type": "Offer",
+        "name": "Workshop Demo Pass",
+        "price": "349",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-01-15T09:00:00+03:00",
+        "validThrough": "2026-06-13T23:59:00+03:00",
+        "url": "https://lerasambur.github.io/schema-course-project/event.html#tickets"
+      }
+    ],
+    "performer": [
+      {
+        "@type": "Person",
+        "name": "Dr. Elena Vasquez",
+        "jobTitle": "Head of Search AI"
+      },
+      {
+        "@type": "Person",
+        "name": "Mikael Lindström",
+        "jobTitle": "Research Scientist"
+      },
+      {
+        "@type": "Person",
+        "name": "Aija Krūmiņa",
+        "jobTitle": "NLP Lead"
+      }
+    ],
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "Researchers, engineers, product managers and AI practitioners"
+    },
+    "inLanguage": "en",
+    "maximumAttendeeCapacity": 500,
+    "keywords": "AI, search, information retrieval, NLP, machine learning, Riga, Latvia, conference, workshop"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg:        #050810;
+      --bg2:       #080d1a;
+      --panel:     #0d1424;
+      --border:    rgba(255,255,255,.07);
+      --accent:    #00E5FF;
+      --accent2:   #7B61FF;
+      --accent3:   #FF6B35;
+      --text:      #E8EDF5;
+      --muted:     #5A6680;
+      --muted2:    #8A96B0;
+      --white:     #FFFFFF;
+      --grid-line: rgba(0,229,255,.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Mono', 'Courier New', monospace;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Grid overlay ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Navbar ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(5,8,16,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -.01em;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s ease infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted2);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: box-shadow .2s !important;
+    }
+    .nav-cta:hover { box-shadow: 0 0 20px rgba(0,229,255,.4); color: var(--bg) !important; }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Radial glow blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,.08) 0%, transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,97,255,.1) 0%, transparent 65%);
+      bottom: 0; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0,229,255,.3);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero-tag .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.5s ease infinite;
+    }
+
+    .hero-date-line {
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s .1s ease both;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8vw, 7rem);
+      line-height: .95;
+      letter-spacing: -.03em;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s .2s ease both;
+      max-width: 900px;
+    }
+
+    h1 .accent-word {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+      display: block;
+    }
+
+    h1 .highlight {
+      color: var(--accent);
+      text-shadow: 0 0 40px rgba(0,229,255,.3);
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: .95rem;
+      color: var(--muted2);
+      max-width: 520px;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s .4s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: .85rem;
+      letter-spacing: .05em;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: box-shadow .25s, transform .2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 32px rgba(0,229,255,.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: .85rem;
+      letter-spacing: .05em;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.2); color: var(--white); }
+
+    /* ── Countdown ────────────────────────────────── */
+    .countdown-strip {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 0;
+      margin-top: 60px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      animation: fadeUp .7s .5s ease both;
+    }
+
+    .cd-block {
+      padding: 20px 32px;
+      text-align: center;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+    }
+    .cd-block:last-child { border-right: none; }
+
+    .cd-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-label {
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── Stats bar ────────────────────────────────── */
+    .stats-bar {
+      display: flex;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 28px 32px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-num sup {
+      font-size: .5em;
+      color: var(--accent);
+      vertical-align: super;
+    }
+
+    .stat-label {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ── Sections ─────────────────────────────────── */
+    .section { padding: 88px 0; position: relative; z-index: 1; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+
+    .section-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 48px;
+    }
+
+    /* ── Speakers ─────────────────────────────────── */
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .speaker-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s;
+      cursor: default;
+    }
+    .speaker-card:hover { border-color: rgba(0,229,255,.25); }
+
+    .speaker-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,229,255,.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .speaker-card:hover::before { opacity: 1; }
+
+    .speaker-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .speaker-avatar.c2 { background: linear-gradient(135deg, var(--accent3) 0%, var(--accent2) 100%); }
+    .speaker-avatar.c3 { background: linear-gradient(135deg, var(--accent) 0%, #00FF88 100%); }
+
+    .speaker-tag {
+      display: inline-block;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,.25);
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    .speaker-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .speaker-role {
+      font-size: .8rem;
+      color: var(--muted2);
+      margin-bottom: 18px;
+    }
+
+    .speaker-topic {
+      font-size: .85rem;
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .speaker-topic span {
+      color: var(--muted);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* ── Schedule ─────────────────────────────────── */
+    .schedule { background: var(--bg2); }
+
+    .schedule-tabs {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 40px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s;
+      max-width: 220px;
+    }
+
+    .tab-btn.active {
+      background: rgba(0,229,255,.1);
+      border-color: rgba(0,229,255,.3);
+      color: var(--accent);
+    }
+
+    .schedule-list { display: flex; flex-direction: column; gap: 2px; }
+    .day-panel { display: none; }
+    .day-panel.active { display: flex; flex-direction: column; gap: 2px; }
+
+    .sched-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 20px 28px;
+      transition: border-color .2s;
+    }
+    .sched-item:hover { border-color: rgba(0,229,255,.15); }
+
+    .sched-time {
+      font-size: .78rem;
+      color: var(--accent);
+      letter-spacing: .08em;
+    }
+
+    .sched-title {
+      font-size: .92rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .sched-speaker { font-size: .78rem; color: var(--muted2); margin-top: 3px; }
+
+    .sched-badge {
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .badge-talk { background: rgba(0,229,255,.1); color: var(--accent); border: 1px solid rgba(0,229,255,.2); }
+    .badge-workshop { background: rgba(123,97,255,.1); color: #a08cff; border: 1px solid rgba(123,97,255,.2); }
+    .badge-break { background: rgba(255,255,255,.04); color: var(--muted); border: 1px solid var(--border); }
+    .badge-keynote { background: rgba(255,107,53,.12); color: #ff8f65; border: 1px solid rgba(255,107,53,.2); }
+
+    /* ── Tickets ──────────────────────────────────── */
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+    }
+
+    .ticket-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .ticket-card:hover { border-color: rgba(0,229,255,.3); transform: translateY(-4px); }
+
+    .ticket-card.featured {
+      border-color: rgba(0,229,255,.4);
+      background: linear-gradient(135deg, rgba(0,229,255,.06) 0%, var(--panel) 60%);
+    }
+
+    .ticket-card.featured::after {
+      content: 'POPULAR';
+      position: absolute;
+      top: 16px; right: -24px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: .6rem;
+      letter-spacing: .15em;
+      padding: 4px 32px;
+      transform: rotate(45deg);
+    }
+
+    .ticket-type {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .ticket-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .ticket-price sup {
+      font-size: 1.2rem;
+      vertical-align: super;
+      color: var(--muted2);
+      font-weight: 400;
+    }
+
+    .ticket-validity {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .ticket-features {
+      list-style: none;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket-features li {
+      font-size: .82rem;
+      color: var(--muted2);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ticket-features li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Venue ────────────────────────────────────── */
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .venue-info { background: var(--panel); border: 1px solid var(--border); padding: 48px; }
+
+    .venue-map-placeholder {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .venue-map-image {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.9) contrast(1.05) brightness(0.85);
+    }
+
+    .venue-map-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(5, 8, 16, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+    }
+
+    .venue-map-caption strong {
+      display: block;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .venue-map-caption span {
+      display: block;
+      margin-top: 3px;
+      font-size: .68rem;
+      color: var(--muted2);
+      letter-spacing: .08em;
+    }
+
+    .map-pin {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .venue-address {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .venue-address p {
+      font-size: .82rem;
+      color: var(--muted2);
+      line-height: 1.9;
+    }
+
+    .venue-address strong {
+      color: var(--white);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+    }
+
+    .footer-meta {
+      font-size: .75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .footer-meta a { color: var(--accent); text-decoration: none; }
+
+    /* ── Animations ───────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+      50%       { opacity: .5; box-shadow: 0 0 2px currentColor; }
+    }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 700px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .container { padding: 0 20px; }
+      .countdown-strip { flex-wrap: wrap; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat { min-width: 50%; }
+      .venue-grid { grid-template-columns: 1fr; }
+      .sched-item { grid-template-columns: 80px 1fr; }
+      .sched-badge { display: none; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-meta { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav>
+    <div class="nav-logo">
+      <span class="dot"></span>
+      RAISW<span style="color:var(--accent)">'26</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Project Home</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero">
+    <div class="hero-tag">
+      <span class="live-dot"></span>
+      Registration Open · Riga, Latvia
+    </div>
+    <div class="hero-date-line">14 — 15 June 2026 · Riga Congress Centre</div>
+    <h1>
+      Riga AI Search
+      <span class="accent-word">Workshop</span>
+      <span class="highlight">'26</span>
+    </h1>
+    <p class="hero-sub">
+      Two days. 500 attendees. 18 speakers. The Baltic states' premier conference at the intersection of artificial intelligence and information retrieval.
+    </p>
+    <div class="hero-actions">
+      <a href="#schedule" class="btn-primary">View Schedule →</a>
+    </div>
+    <div class="countdown-strip" id="countdown">
+      <div class="cd-block"><div class="cd-num" id="cd-d">50</div><div class="cd-label">Days</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-h">12</div><div class="cd-label">Hours</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-m">30</div><div class="cd-label">Minutes</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-s">00</div><div class="cd-label">Seconds</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ STATS ═══════ -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">18<sup>+</sup></div>
+      <div class="stat-label">Speakers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500</div>
+      <div class="stat-label">Attendees</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Days</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8<sup>+</sup></div>
+      <div class="stat-label">Workshops</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12<sup>+</sup></div>
+      <div class="stat-label">Countries</div>
+    </div>
+  </div>
+
+  <!-- ═══════ SPEAKERS ═══════ -->
+  <section class="section" id="speakers">
+    <div class="container">
+      <div class="section-eyebrow">Featured Speakers</div>
+      <h2>Who's Taking the Stage</h2>
+      <div class="speakers-grid">
+
+        <div class="speaker-card">
+          <div class="speaker-avatar">EV</div>
+          <div class="speaker-tag">Keynote</div>
+          <div class="speaker-name">Dr. Elena Vasquez</div>
+          <div class="speaker-role">Head of Search AI · TechCorp</div>
+          <div class="speaker-topic">
+            <span>Talk Topic</span>
+            Beyond Keywords: How LLMs Are Rewriting the Rules of Search Relevance
+          </div>
+        </div>
+
+        <div class="speaker-card">
+          <div class="speaker-avatar c2">ML</div>
+          <div class="speaker-tag">Workshop</div>
+          <div class="speaker-name">Mikael Lindström</div>
+          <div class="speaker-role">Research Scientist · DeepIndex Lab</div>
+          <div class="speaker-topic">
+            <span>Talk Topic</span>
+            Vector Search at Scale: Engineering Dense Retrieval Pipelines That Actually Work
+          </div>
+        </div>
+
+        <div class="speaker-card">
+          <div class="speaker-avatar c3">AK</div>
+          <div class="speaker-tag">Talk</div>
+          <div class="speaker-name">Aija Krūmiņa</div>
+          <div class="speaker-role">NLP Lead · Baltic AI Institute</div>
+          <div class="speaker-topic">
+            <span>Talk Topic</span>
+            Multilingual Retrieval for Low-Resource Languages: Lessons from Baltic NLP
+          </div>
+        </div>
+
+        <div class="speaker-card">
+          <div class="speaker-avatar" style="background: linear-gradient(135deg,#FF6B35,#C62B6D)">RP</div>
+          <div class="speaker-tag">Panel</div>
+          <div class="speaker-name">Rūdolfs Pētersons</div>
+          <div class="speaker-role">CTO · SearchFlow AI</div>
+          <div class="speaker-topic">
+            <span>Talk Topic</span>
+            RAG vs Fine-tuning: Choosing the Right Architecture for Enterprise Search
+          </div>
+        </div>
+
+        <div class="speaker-card">
+          <div class="speaker-avatar" style="background: linear-gradient(135deg,#00C6FF,#0072FF)">SN</div>
+          <div class="speaker-tag">Talk</div>
+          <div class="speaker-name">Sofía Nieto</div>
+          <div class="speaker-role">Principal Engineer · QueryAI</div>
+          <div class="speaker-topic">
+            <span>Talk Topic</span>
+            Evaluating Generative Search: Metrics, Benchmarks, and Red-Teaming
+          </div>
+        </div>
+
+        <div class="speaker-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:260px;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:16px;color:var(--muted)">+ 13</div>
+          <div style="font-size:.8rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase">More Speakers</div>
+          <div style="font-size:.78rem;color:var(--muted2);margin-top:8px;">Announced soon</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SCHEDULE ═══════ -->
+  <section class="section schedule" id="schedule">
+    <div class="container">
+      <div class="section-eyebrow">Programme</div>
+      <h2>Two Days of Deep Dives</h2>
+
+      <div class="schedule-tabs">
+        <button class="tab-btn active" onclick="switchDay(0, this)">Day 01 — Jun 14</button>
+        <button class="tab-btn" onclick="switchDay(1, this)">Day 02 — Jun 15</button>
+      </div>
+
+      <div class="schedule-list">
+        <div class="day-panel active" id="day-0">
+          <div class="sched-item">
+            <div class="sched-time">09:00</div>
+            <div><div class="sched-title">Registration &amp; Welcome Coffee</div></div>
+            <span class="sched-badge badge-break">Break</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">10:00</div>
+            <div>
+              <div class="sched-title">Opening Keynote: Beyond Keywords</div>
+              <div class="sched-speaker">Dr. Elena Vasquez</div>
+            </div>
+            <span class="sched-badge badge-keynote">Keynote</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">11:15</div>
+            <div>
+              <div class="sched-title">Multilingual Retrieval for Low-Resource Languages</div>
+              <div class="sched-speaker">Aija Krūmiņa</div>
+            </div>
+            <span class="sched-badge badge-talk">Talk</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">12:30</div>
+            <div><div class="sched-title">Lunch &amp; Networking</div></div>
+            <span class="sched-badge badge-break">Break</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">14:00</div>
+            <div>
+              <div class="sched-title">Workshop: Vector Search Pipelines</div>
+              <div class="sched-speaker">Mikael Lindström</div>
+            </div>
+            <span class="sched-badge badge-workshop">Workshop</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">16:00</div>
+            <div>
+              <div class="sched-title">Evaluating Generative Search</div>
+              <div class="sched-speaker">Sofía Nieto</div>
+            </div>
+            <span class="sched-badge badge-talk">Talk</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">17:30</div>
+            <div><div class="sched-title">Evening Networking Mixer</div></div>
+            <span class="sched-badge badge-break">Social</span>
+          </div>
+        </div>
+
+        <div class="day-panel" id="day-1">
+          <div class="sched-item">
+            <div class="sched-time">09:30</div>
+            <div><div class="sched-title">Morning Coffee &amp; Open Demos</div></div>
+            <span class="sched-badge badge-break">Break</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">10:00</div>
+            <div>
+              <div class="sched-title">RAG vs Fine-tuning: Architecture Deep Dive</div>
+              <div class="sched-speaker">Rūdolfs Pētersons</div>
+            </div>
+            <span class="sched-badge badge-keynote">Keynote</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">11:30</div>
+            <div>
+              <div class="sched-title">Workshop: Building Semantic Search with Open Models</div>
+              <div class="sched-speaker">Hands-on Lab</div>
+            </div>
+            <span class="sched-badge badge-workshop">Workshop</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">13:00</div>
+            <div><div class="sched-title">Lunch</div></div>
+            <span class="sched-badge badge-break">Break</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">14:30</div>
+            <div>
+              <div class="sched-title">Panel: The Future of Search in a Post-LLM World</div>
+              <div class="sched-speaker">All Day 2 Speakers</div>
+            </div>
+            <span class="sched-badge badge-talk">Panel</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">16:30</div>
+            <div>
+              <div class="sched-title">Lightning Talks &amp; Community Demos</div>
+              <div class="sched-speaker">Open Submissions</div>
+            </div>
+            <span class="sched-badge badge-talk">Talk</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">18:00</div>
+            <div><div class="sched-title">Closing Remarks &amp; Farewell</div></div>
+            <span class="sched-badge badge-break">Close</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ═══════ VENUE ═══════ -->
+  <section class="section" id="venue" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-eyebrow">Location</div>
+      <h2>Find Us in Riga</h2>
+      <div class="venue-grid">
+        <div class="venue-info">
+          <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:8px;">Riga Congress Centre</div>
+          <div style="font-size:.78rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;">Main Venue</div>
+          <p style="font-size:.88rem;color:var(--muted2);line-height:1.8;">
+            One of Latvia's largest and most modern event spaces, located in the heart of Riga. A five-minute walk from the Old Town and easily reachable by tram, bus, or taxi.
+          </p>
+          <div class="venue-address">
+            <strong>Address</strong>
+            5 Krišjāņa Valdemāra iela<br>
+            Riga, LV-1010<br>
+            Latvia
+          </div>
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border);">
+            <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">Getting There</div>
+            <div style="font-size:.82rem;color:var(--muted2);line-height:2;">
+              🚋 Trams: 6, 11 — stop "Nacionālā bibliotēka"<br>
+              🚌 Buses: 3, 36 — stop "Valdemāra iela"<br>
+              ✈️ Riga Airport — 25 min by car or bus 22X<br>
+              🅿️ Parking available on-site
+            </div>
+          </div>
+        </div>
+        <div class="venue-map-placeholder">
+          <img
+            src="images/riga-congress-centre-map.png"
+            alt="Map showing the location of Riga Congress Centre in Riga, Latvia"
+            class="venue-map-image"
+          />
+
+          <div class="venue-map-caption">
+            <span class="map-pin">📍</span>
+            <div>
+              <strong>Riga Congress Centre</strong>
+              <span>56.9547° N, 24.1107° E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TICKETS ═══════ -->
+  <section class="section" id="tickets">
+    <div class="container">
+      <div class="section-eyebrow">Demo Tickets</div>
+      <h2>Ticket Options</h2>
+
+      <p style="color:var(--muted2);max-width:760px;margin-top:-28px;margin-bottom:36px;">
+        These ticket options are included as visible content to match the Schema.org Event offers used in the structured data. This is a student demo page created for a structured data assignment.
+      </p>
+
+      <div class="tickets-grid">
+        <article class="ticket-card">
+          <div class="ticket-type">Early Bird Demo Ticket</div>
+          <div class="ticket-price"><sup>€</sup>149</div>
+          <div class="ticket-validity">Available from 15 Jan 2026 to 1 Apr 2026</div>
+          <ul class="ticket-features">
+            <li>Access to both conference days</li>
+            <li>Keynote talks and panel sessions</li>
+            <li>Networking area access</li>
+          </ul>
+        </article>
+
+        <article class="ticket-card featured">
+          <div class="ticket-type">Standard Demo Ticket</div>
+          <div class="ticket-price"><sup>€</sup>249</div>
+          <div class="ticket-validity">Available from 2 Apr 2026 to 13 Jun 2026</div>
+          <ul class="ticket-features">
+            <li>Access to both conference days</li>
+            <li>Keynote talks and panel sessions</li>
+            <li>Networking area access</li>
+            <li>Community demo session</li>
+          </ul>
+        </article>
+
+        <article class="ticket-card">
+          <div class="ticket-type">Workshop Demo Pass</div>
+          <div class="ticket-price"><sup>€</sup>349</div>
+          <div class="ticket-validity">Available from 15 Jan 2026 to 13 Jun 2026</div>
+          <ul class="ticket-features">
+            <li>Access to both conference days</li>
+            <li>Hands-on technical workshops</li>
+            <li>Workshop materials</li>
+            <li>Networking area access</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-logo">RAISW<span style="color:var(--accent)">'26</span></div>
+    <div class="footer-meta">
+      Riga AI Search Workshop 2026 · June 14–15, Riga<br>
+      Structured data: <a href="https://schema.org/Event" target="_blank">schema.org/Event</a>
+    </div>
+  </footer>
+
+  <!-- ═══════ JS: Countdown + Tabs ═══════ -->
+  <script>
+    // Countdown to June 14, 2026 09:00 Riga time (UTC+3)
+    const target = new Date('2026-06-14T09:00:00+03:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').style.display = 'none';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Schedule tabs
+    function switchDay(idx, btn) {
+      document.querySelectorAll('.day-panel').forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

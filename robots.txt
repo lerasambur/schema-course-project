@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lerasambur.github.io/schema-course-project/sitemap.xml
